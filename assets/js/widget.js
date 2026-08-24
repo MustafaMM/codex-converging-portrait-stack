@@ -126,6 +126,7 @@
 
 		renderProgress( progress ) {
 			const normalized = Math.max( 0, Math.min( 1, progress ) );
+			this.root.dataset.cpsgRendered = normalized.toFixed( 4 );
 
 			if ( this.flipTween ) {
 				this.flipTween.progress( normalized, true );
@@ -148,7 +149,7 @@
 				this.progressTween = window.gsap.to( this.motionState, {
 					value: normalized,
 					duration: smoothing,
-					ease: 'power1.out',
+					ease: 'power2.out',
 					overwrite: true,
 					onUpdate: () => this.renderProgress( this.motionState.value ),
 					onComplete: () => {
@@ -248,7 +249,7 @@
 
 			const distance = Math.max( 200, Math.min( 900, Number( this.settings.scrollDistance ) || 300 ) );
 			const stagger = Math.max( 0, Math.min( 0.15, Number( this.settings.stagger ) || 0 ) );
-			const smoothing = Math.max( 0, Math.min( 2, Number( this.settings.scrub ) || 0 ) );
+			const smoothing = Math.max( 0.05, Math.min( 0.5, Number( this.settings.continuity ) || 0.18 ) );
 
 			if ( this.caption ) {
 				window.gsap.set(

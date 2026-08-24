@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Codex Converging Portrait Stack for Elementor
  * Description: A full-width, scroll-scrubbed portrait gallery that converges into a layered stack while a caption enters from the right.
- * Version: 1.0.15
+ * Version: 1.0.16
  * Author: Codex
  * Text Domain: codex-converging-portrait-stack
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CPSG_VERSION', '1.0.15' );
+define( 'CPSG_VERSION', '1.0.16' );
 define( 'CPSG_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CPSG_URL', plugin_dir_url( __FILE__ ) );
 

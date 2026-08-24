@@ -182,14 +182,15 @@ class Codex_Converging_Portrait_Stack_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
-			'scrub_smoothing',
+			'scroll_continuity',
 			array(
-				'label'   => esc_html__( 'Scrub smoothing', 'codex-converging-portrait-stack' ),
-				'type'    => Controls_Manager::NUMBER,
-				'min'     => 0,
-				'max'     => 2,
-				'step'    => 0.1,
-				'default' => 0,
+				'label'       => esc_html__( 'Scroll continuity', 'codex-converging-portrait-stack' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 0.05,
+				'max'         => 0.5,
+				'step'        => 0.01,
+				'default'     => 0.18,
+				'description' => esc_html__( 'A short local ease, in seconds, that lets the motion decelerate after scrolling stops.', 'codex-converging-portrait-stack' ),
 			)
 		);
 
@@ -459,14 +460,14 @@ class Codex_Converging_Portrait_Stack_Widget extends Widget_Base {
 		$count     = count( $items );
 		$distance  = isset( $settings['scroll_distance']['size'] ) ? absint( $settings['scroll_distance']['size'] ) : 300;
 		$stagger   = isset( $settings['stagger'] ) ? (float) $settings['stagger'] : 0;
-		$scrub     = isset( $settings['scrub_smoothing'] ) ? (float) $settings['scrub_smoothing'] : 0;
+		$continuity = isset( $settings['scroll_continuity'] ) ? (float) $settings['scroll_continuity'] : 0.18;
 		$dim_step  = isset( $settings['dim_step'] ) ? max( 0, min( 0.2, (float) $settings['dim_step'] ) ) : 0.1;
 		$last_front = isset( $settings['front_image'] ) && 'last' === $settings['front_image'];
 
 		$data = array(
 			'scrollDistance' => max( 200, min( 900, $distance ) ),
 			'stagger'        => max( 0, min( 0.15, $stagger ) ),
-			'scrub'          => max( 0, min( 2, $scrub ) ),
+			'continuity'     => max( 0.05, min( 0.5, $continuity ) ),
 			'mobileBehavior' => 'animate' === $settings['mobile_behavior'] ? 'animate' : 'static',
 		);
 
