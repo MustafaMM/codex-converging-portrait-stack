@@ -1,0 +1,194 @@
+.cpsg-widget {
+	--cpsg-background: #131417;
+	--cpsg-card-width: 25vw;
+	--cpsg-card-height: 35vw;
+	--cpsg-gap: 32px;
+	--cpsg-padding: 32px;
+	--cpsg-radius: 1.5vw;
+	--cpsg-offset: 16px;
+	--cpsg-caption-left: 40vw;
+	--cpsg-caption-bottom: 40%;
+	--cpsg-caption-max: 800px;
+
+	box-sizing: border-box;
+	position: relative;
+	inline-size: 100%;
+	max-inline-size: 100%;
+	min-block-size: calc(var(--cpsg-section-vh, 400) * 1vh);
+	margin: 0;
+	background: var(--cpsg-background);
+	isolation: isolate;
+}
+
+.cpsg-widget *,
+.cpsg-widget *::before,
+.cpsg-widget *::after {
+	box-sizing: border-box;
+}
+
+.cpsg-widget--fullbleed {
+	inline-size: var(--cpsg-viewport-width, 100%);
+	max-inline-size: var(--cpsg-viewport-width, 100%);
+	margin-inline-start: calc(50% - (var(--cpsg-viewport-width, 100%) / 2));
+}
+
+.cpsg-stage {
+	position: sticky;
+	top: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 100%;
+	max-inline-size: 100%;
+	block-size: 100vh;
+	block-size: 100svh;
+	min-block-size: 620px;
+	margin: 0;
+	overflow: hidden;
+	overflow: clip;
+	background: var(--cpsg-background);
+}
+
+.cpsg-gallery {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(var(--cpsg-count, 6), var(--cpsg-card-width));
+	grid-template-rows: 1fr;
+	align-items: center;
+	justify-content: start;
+	gap: var(--cpsg-gap);
+	inline-size: 100%;
+	max-inline-size: 100%;
+	block-size: 100%;
+	padding: var(--cpsg-padding);
+	flex: none;
+}
+
+.cpsg-item {
+	position: relative;
+	z-index: var(--cpsg-z, 1);
+	grid-row: 1;
+	inline-size: var(--cpsg-card-width);
+	block-size: var(--cpsg-card-height);
+	min-inline-size: 0;
+	min-block-size: 0;
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--cpsg-radius);
+	background: #25272c;
+	filter: brightness(1);
+	will-change: transform, filter;
+}
+
+.cpsg-widget .cpsg-image {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	object-fit: cover;
+	user-select: none;
+}
+
+.cpsg-caption {
+	position: absolute;
+	z-index: 0;
+	bottom: 0;
+	left: var(--cpsg-viewport-width, 100vw);
+	inline-size: var(--cpsg-viewport-width, 100vw);
+	max-inline-size: none;
+	padding: 5vw;
+	color: #575757;
+	font-family: inherit;
+	font-size: clamp(1rem, 3vw, 1.75rem);
+	font-weight: 400;
+	line-height: 1.25;
+	text-wrap: balance;
+	opacity: 0;
+	pointer-events: none;
+	will-change: transform, opacity;
+}
+
+.cpsg-gallery--final,
+.cpsg-widget--static .cpsg-gallery,
+.cpsg-widget--editor .cpsg-gallery {
+	grid-template-columns: 1fr;
+	gap: 0;
+}
+
+.cpsg-gallery--final .cpsg-item,
+.cpsg-widget--static .cpsg-item,
+.cpsg-widget--editor .cpsg-item {
+	grid-area: 1 / 1 / 2 / 2;
+	transform: translateX(calc(var(--cpsg-offset) * var(--cpsg-stack-index, 0)));
+	filter: brightness(var(--cpsg-brightness, 1));
+}
+
+.cpsg-gallery--final .cpsg-caption,
+.cpsg-widget--static .cpsg-caption,
+.cpsg-widget--editor .cpsg-caption,
+.cpsg-widget .cpsg-caption--prepared {
+	left: var(--cpsg-caption-left);
+	bottom: var(--cpsg-caption-bottom);
+	inline-size: 60vw;
+	max-inline-size: var(--cpsg-caption-max);
+	opacity: 1;
+}
+
+@media (max-width: 767px) {
+	.cpsg-widget:not(.cpsg-widget--mobile-animate),
+	.cpsg-widget--editor {
+		min-block-size: 100vh;
+		min-block-size: 100svh;
+	}
+
+	.cpsg-widget {
+		--cpsg-card-width: 72vw;
+		--cpsg-card-height: 56vh;
+		--cpsg-gap: 18px;
+		--cpsg-padding: 18px;
+		--cpsg-radius: 20px;
+		--cpsg-offset: 8px;
+	}
+
+	.cpsg-stage {
+		min-block-size: 540px;
+	}
+
+	.cpsg-gallery {
+		grid-template-columns: repeat(var(--cpsg-count, 6), var(--cpsg-card-width));
+	}
+
+	.cpsg-caption {
+		font-size: clamp(1.35rem, 6.5vw, 2.2rem);
+		line-height: 1.12;
+	}
+
+	.cpsg-widget--static .cpsg-gallery,
+	.cpsg-widget--editor .cpsg-gallery {
+		display: block;
+		padding: 0;
+	}
+
+	.cpsg-widget--static .cpsg-item,
+	.cpsg-widget--editor .cpsg-item {
+		position: absolute;
+		top: 6%;
+		left: calc(50% - (var(--cpsg-card-width) / 2) - (var(--cpsg-offset) * 2.5));
+		transform: translateX(calc(var(--cpsg-offset) * var(--cpsg-stack-index, 0)));
+	}
+
+	.cpsg-widget--static .cpsg-caption,
+	.cpsg-widget--editor .cpsg-caption {
+		left: 8%;
+		bottom: 6%;
+		inline-size: 84%;
+		max-inline-size: none;
+		padding: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cpsg-widget {
+		scroll-behavior: auto;
+	}
+}
